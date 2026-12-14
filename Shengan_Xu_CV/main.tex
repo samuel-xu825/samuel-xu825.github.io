@@ -1,6 +1,7 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 
-\usepackage[top=0.62in,bottom=0.62in,left=0.72in,right=0.72in]{geometry}
+\usepackage[top=0.67in,bottom=0.76in,left=0.78in,right=0.78in,footskip=26pt]{geometry}
+\usepackage{fancyhdr}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -23,23 +24,28 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\pagestyle{empty}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{muted}Sheng-An Xu}
+\fancyfoot[R]{\small\color{muted}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlist[itemize]{leftmargin=1.25em,topsep=2pt,itemsep=1pt,parsep=0pt,partopsep=0pt}
-\titleformat{\section}{\needspace{3\baselineskip}\color{accent}\bfseries\normalsize}{}{0pt}{}[\vspace{-2pt}\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{9pt}{5pt}
+\setlist[itemize]{leftmargin=1.3em,topsep=3pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\needspace{3\baselineskip}\color{accent}\bfseries\large}{}{0pt}{}[\vspace{-2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
 
 \newcommand{\entry}[3]{%
   \needspace{3\baselineskip}%
   \begin{tabularx}{\linewidth}{@{}Xr@{}}
     \textbf{#1} & {\small\color{muted}#2}\\
     \multicolumn{2}{@{}l@{}}{\emph{#3}}
-  \end{tabularx}\vspace{-2pt}\par
+  \end{tabularx}\par
 }
-\newcommand{\pub}[2]{%
-  \noindent\hangindent=1.25em\hangafter=1 #1\par
-  \noindent\hspace*{1.25em}{\small\color{muted}#2}\par\vspace{3pt}
+\newcommand{\pub}[3]{%
+  \needspace{3\baselineskip}%
+  \noindent\emph{#1}\par
+  {\small #2\enspace{\color{muted}#3}\par}\vspace{5pt}
 }
 
 \begin{document}
@@ -54,50 +60,58 @@
   \quad\textbar\quad
   \href{https://github.com/samuel-xu825}{GitHub}
 }\par\vspace{4pt}
-{\small\textbf{Research:} Large-scale optimization, online learning, and generative models.}
+{\small\textbf{Research:} Large-scale optimization, low-bit training, online learning, and generative models.}
 
 \section{Education}
 \entry{University of California, Berkeley}{Aug. 2025--present}{Ph.D. student, Industrial Engineering and Operations Research; advisor: Prof. Ying Cui}
-{\small M.S., Industrial Engineering and Operations Research (May 2026).}\par\vspace{2pt}
+{\small M.S., Industrial Engineering and Operations Research (May 2026).}\par\vspace{4pt}
 \entry{Nanjing University}{Sep. 2021--Jul. 2025}{B.S., Mathematics and Applied Mathematics}
-{\small GPA: 4.66/5.00; rank: 1/48 in major, 2/132 in department; WES evaluation: 3.94/4.00.}\par\vspace{2pt}
+{\small GPA: 4.66/5.00; rank: 1/48 in major, 2/132 in department; WES evaluation: 3.94/4.00.}\par\vspace{4pt}
 \entry{University of Wisconsin--Madison}{Jan.--May 2024}{Exchange student; GPA: 4.0/4.0}
 
 \section{Publications}
-\pub{\underline{Sheng-An Xu}, Hanyang Li, Jianhao Ma, and Ying Cui. \emph{Beyond Shadow Weights: Quantization-Aware Training as Quantized-Endpoint Descent}.}{Preprint, 2026. \href{https://arxiv.org/abs/2609.21834}{arXiv:2609.21834}.}
-\pub{Yu-Jie Zhang, \underline{Sheng-An Xu}, Peng Zhao, and Masashi Sugiyama. \emph{Generalized Linear Bandits: Almost Optimal Regret with One-Pass Update}.}{NeurIPS 2025. \href{https://arxiv.org/abs/2507.11847}{arXiv:2507.11847}.}
+\pub{Most Weights Diffuse, a Few Drift in Quantization-Aware Training.}{\textbf{Sheng-An Xu} and Ying Cui.}{Preprint, 2026. \href{https://optimization-online.org/2026/12/most-weights-diffuse-a-few-drift-in-quantization-aware-training/}{Optimization Online}.}
+\pub{Beyond Shadow Weights: Quantization-Aware Training as Quantized-Endpoint Descent.}{\textbf{Sheng-An Xu}, Hanyang Li, Jianhao Ma, and Ying Cui.}{Preprint, 2026. \href{https://arxiv.org/abs/2609.21834}{arXiv:2609.21834}.}
+\pub{Generalized Linear Bandits: Almost Optimal Regret with One-Pass Update.}{Yu-Jie Zhang, \textbf{Sheng-An Xu}, Peng Zhao, and Masashi Sugiyama.}{NeurIPS 2025. \href{https://arxiv.org/abs/2507.11847}{arXiv:2507.11847}.}
 
 \section{Research Experience}
+\entry{Diffusion and Drift in Quantization-Aware Training}{2026--present}{University of California, Berkeley; advisor: Prof. Ying Cui}
+\begin{itemize}
+  \item Developed a random walk theory of shadow weights. Normalizing the initial boundary distance by the walk width revealed a common Gaussian crossing law across bit widths and learning rates.
+  \item Designed Boundary-Reach QAT (BQAT) to train weights near quantization boundaries and the few likely to drift across them from farther away.
+  \item On 4-bit Llama-3.2-3B, BQAT trained \textbf{4.2\%} of quantized weights and cut peak GPU memory from \textbf{37.80 to 8.81~GiB} while matching standard QAT's C4 loss and average zero-shot accuracy.
+\end{itemize}
+\vspace{6pt}
+\entry{Removing the Shadow Weights from Quantization-Aware Training}{2026--present}{University of California, Berkeley; advisor: Prof. Ying Cui}
+\begin{itemize}
+  \item Modeled how weights move between quantization levels to explain why the quantized model's loss can fall even as the loss on shadow weights rises.
+  \item Developed Quantization with Amplified Routing (QAR) to update quantized codes directly. Proved convergence bounds for stochastic updates.
+  \item In follow-up experiments at 4 bits, QAR-$\gamma$ used \textbf{27--29\%} less persistent memory than standard QAT and achieved lower C4 and WikiText-2 loss on all four models tested (0.5B--16B parameters).
+\end{itemize}
+
+\newpage
+\titlespacing*{\section}{0pt}{18pt}{9pt}
+\setlist[itemize]{leftmargin=1.3em,topsep=5pt,itemsep=5pt,parsep=0pt,partopsep=0pt}
+\section[Research Experience (continued)]{Research Experience \textnormal{\small\color{muted}(continued)}}
 \entry{Statistical and Computational Efficiency of Nonlinear Bandits}{Jan.--May 2025}{LAMDA Group, Nanjing University; advisor: Prof. Peng Zhao}
 \begin{itemize}
   \item Designed generalized linear bandit algorithms with one-pass online updates, replacing maximum likelihood estimation with online mirror descent for computationally efficient confidence regions.
   \item Used mix-loss analysis and self-concordance to sharpen regret bounds and reduce dependence on a condition number.
 \end{itemize}
-\vspace{2pt}
+\vspace{9pt}
 \entry{Optimization Based on Diffusion Models}{Apr.--Nov. 2024}{Nanjing University; advisor: Prof. Caihua Chen}
 \begin{itemize}
   \item Trained conditional diffusion models on optimization trajectories to generate feasible solutions for parameterized integer programs.
   \item Explored discrete diffusion and heuristic sampling for graph-structured optimization problems.
 \end{itemize}
 
-\section{Professional Experience}
-\entry{Machine Learning Engineer Intern}{Jun.--Aug. 2024}{Nanjing Huihu Intelligence Technology Co., Ltd.}
-\begin{itemize}
-  \item Built a streaming speaker-separation and subtitle pipeline; formulated audio recovery as a composite optimization problem and applied accelerated proximal gradient methods.
-  \item Applied optical flow, SlowFast, and YOLOv10 to video analysis, achieving over 80\% scenario-classification accuracy.
-\end{itemize}
-
-\section{Selected Honors and Awards}
-\begin{itemize}
-  \item National Scholarship, top 0.2\% nationally (2021--22).
-  \item Guo-Xie-Birong Scholarship, department's highest honor (2023--24).
-  \item Jiangsu Province Government Scholarship for Overseas Study (2025).
-  \item Special Scholarship of Basic Sciences (2022, 2023, 2024).
-  \item Meritorious Prize, Mathematical Contest in Modeling (2023).
-  \item Outstanding Leader, Tian-Jian Voluntary Association (2022--23).
-\end{itemize}
+\section{Honors and Awards}
+\entry{National Scholarship}{2021--2022}{China, top 0.2\% of undergraduates nationwide}
+\vspace{8pt}
+\entry{Highest Honor in the Department (Guo-Xie-Birong Scholarship)}{2023--2024}{Nanjing University}
 
 \section{Skills}
-\textbf{Programming:} C++, Python, MATLAB, R. \quad \textbf{Tools:} Git, LaTeX, Mathematica, MySQL.
+\textbf{Programming:} C++, Python, MATLAB, R. \\[4pt]
+\textbf{Tools:} Git, LaTeX, Mathematica, MySQL.
 
 \end{document}

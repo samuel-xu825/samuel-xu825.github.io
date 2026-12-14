@@ -524,6 +524,11 @@ h1 {
   max-width: 900px;
 }
 
+.publication-item + .publication-item,
+.publication-block + .publication-block {
+  margin-top: 22px;
+}
+
 .publication-year {
   margin: 0 0 18px;
   color: var(--accent);
@@ -557,8 +562,91 @@ h1 {
   letter-spacing: 0;
 }
 
+.publication-item {
+  scroll-margin-top: 24px;
+}
+
+.pub-body {
+  min-width: 0;
+}
+
+.pub-body .pub-title {
+  font-size: 1.25rem;
+  text-wrap: pretty;
+}
+
+.pub-body .pub-authors,
+.pub-body .pub-venue {
+  margin-bottom: 2px;
+  font-size: 1rem;
+}
+
+.pub-body .pub-venue {
+  color: var(--muted);
+}
+
+.pub-summary {
+  margin: 16px 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.pub-summary a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.pub-summary a:hover {
+  text-decoration-color: currentColor;
+}
+
 .pub-links {
-  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.pub-copy {
+  margin-left: auto;
+  padding: 3px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--link);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pub-copy:hover {
+  border-color: currentColor;
+}
+
+.pub-citation summary {
+  width: fit-content;
+  margin-top: 5px;
+  font-size: 0.94rem;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.pub-citation pre {
+  margin: 10px 0 0;
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .pub-copy { margin-left: 0; }
 }
 
 .pub-links a {
