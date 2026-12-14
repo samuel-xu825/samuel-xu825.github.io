@@ -521,7 +521,7 @@ h1 {
 }
 
 .publication-block {
-  max-width: 900px;
+  max-width: 960px;
 }
 
 .publication-item + .publication-item,
@@ -668,9 +668,42 @@ h1 {
   margin: 10px 0 2px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 0.83rem;
-  line-height: 1.55;
+  font-size: 0.78rem;
+  line-height: 1.65;
   overflow-x: auto;
+}
+
+.pub-citation code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: inherit;
+  font-variant-ligatures: none;
+}
+
+.bib-field {
+  display: inline-grid;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  vertical-align: top;
+}
+
+.bib-key {
+  color: var(--link);
+}
+
+@media (max-width: 700px) {
+  .publication-block .publication-item {
+    display: block;
+    padding: 18px;
+  }
+
+  .publication-block .pub-badge { margin-bottom: 14px; }
+  .pub-bib { padding-inline: 10px; }
+  .pub-citation pre { font-size: 0.75rem; }
+  .bib-key {
+    white-space: normal;
+    min-width: 9ch;
+    padding-right: 1ch;
+  }
 }
 
 @media (max-width: 360px) {

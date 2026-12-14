@@ -6,19 +6,60 @@ async function copyCitation(details, code) {
     await navigator.clipboard.writeText(code.textContent);
     return true;
   } catch {
-    details.open = true;
-    const selection = window.getSelection();
-    selection.selectAllChildren(code);
-    if (document.execCommand?.('copy')) {
-      selection.removeAllRanges();
-      return true;
+    // Copy the source, since selecting a rendered grid can insert extra line breaks.
+    const previousFocus = document.activeElement;
+    const source = document.createElement('textarea');
+    source.value = code.textContent;
+    source.readOnly = true;
+    source.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.append(source);
+    source.select();
+    try {
+      if (document.execCommand?.('copy')) return true;
+    } catch {
+      // The browser can also block legacy clipboard access.
+    } finally {
+      source.remove();
+      previousFocus?.focus({ preventScroll: true });
     }
+    details.open = true;
+    code.textContent = source.value;
+    window.getSelection().selectAllChildren(code);
     return false;
   }
 }
 
+// Wrap field values independently while preserving the exact text copied and downloaded.
+function formatFields(code) {
+  const lines = code.textContent.split('\n');
+  code.replaceChildren();
+  lines.forEach((line, index) => {
+    if (index === 0) {
+      const start = line.indexOf('{') + 1;
+      code.append(line.slice(0, start), document.createElement('wbr'), line.slice(start));
+      return;
+    }
+    code.append('\n');
+    const match = line.match(/^( +\w+ += )(.*)$/);
+    if (!match) {
+      code.append(line);
+      return;
+    }
+    const field = document.createElement('span');
+    const key = document.createElement('span');
+    const value = document.createElement('span');
+    field.className = 'bib-field';
+    key.className = 'bib-key';
+    key.textContent = match[1];
+    value.textContent = match[2];
+    field.append(key, value);
+    code.append(field);
+  });
+}
+
 for (const details of citations) {
   const code = details.querySelector('code');
+  formatFields(code);
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'pub-copy';
