@@ -611,13 +611,32 @@ h1 {
   font-size: 1rem;
 }
 
+.pub-bib {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: 0.94rem;
+}
+
+.pub-citation {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+}
+
 .pub-copy {
-  margin-left: auto;
-  padding: 3px 13px;
+  grid-area: 1 / 2;
+  z-index: 1;
+  min-height: 36px;
+  padding: 3px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--link);
-  background: transparent;
+  background: var(--paper-strong);
   font: inherit;
   cursor: pointer;
 }
@@ -628,25 +647,35 @@ h1 {
 
 .pub-citation summary {
   width: fit-content;
-  margin-top: 5px;
-  font-size: 0.94rem;
+  min-height: 36px;
+  line-height: 36px;
   color: var(--link);
   cursor: pointer;
 }
 
-.pub-citation pre {
-  margin: 10px 0 0;
-  padding: 16px;
-  border-radius: 4px;
-  background: var(--paper);
-  font-size: 0.83rem;
-  line-height: 1.55;
+.pub-citation pre,
+.pub-citation code {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   white-space: pre-wrap;
+  word-break: break-word;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 640px) {
-  .pub-copy { margin-left: 0; }
+.pub-citation pre {
+  margin: 10px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+@media (max-width: 360px) {
+  .pub-bib { padding: 8px; font-size: 0.86rem; }
+  .pub-copy { padding-inline: 8px; }
 }
 
 .pub-links a {
